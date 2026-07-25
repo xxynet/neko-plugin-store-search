@@ -26,6 +26,6 @@ auto_start = true
 enabled = false
 
 [store]
-api_base_url = "http://120.53.24.232/api/v1"
+api_base_url = "https://market.project-neko.cn/api/v1"
 page_size = 100
 timeout_seconds = 15

@@ -16,7 +16,7 @@
 
 | 字段 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| `api_base_url` | string | `http://120.53.24.232/api/v1` | 插件商店 API 地址 |
+| `api_base_url` | string | `https://market.project-neko.cn/api/v1` | 插件商店 API 地址 |
 | `page_size` | int | `100` | 每次请求获取的插件数量上限 |
 | `timeout_seconds` | int | `15` | API 请求超时时间（秒） |
 
