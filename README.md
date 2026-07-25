@@ -49,12 +49,27 @@
 ## 文件结构
 
 ```text
-plugin_store_search/
-├── __init__.py       # 插件主实现
-├── plugin.toml       # 插件配置（manifest.toml 的副本）
-├── manifest.toml     # 插件清单
-├── i18n/             # 国际化资源
+store_search/
+├── __init__.py          # 插件主实现
+├── plugin.toml          # 插件清单与运行时配置
+├── pyproject.toml       # Python 运行时依赖声明
+├── vendor/              # CLI/CI 在线生成的插件私有依赖（不提交）
+├── i18n/                # 国际化资源
 │   ├── zh-CN.json
 │   └── en.json
-└── README.md         # 本文件
+├── tests/               # 插件测试
+└── README.md            # 本文件
 ```
+
+## 开发与发布检查
+
+从 N.E.K.O 仓库根目录运行：
+
+```bash
+uv run python -m plugin.neko_plugin_cli check store_search
+uv run --with pip python -m plugin.neko_plugin_cli sync store_search --clean
+uv run python -m plugin.neko_plugin_cli check --release --market-release store_search
+```
+
+`.neko-plugin` 包内的顶层 `manifest.toml` 由 CLI 构建时自动生成，不在插件源码中手工维护。
+`vendor/` 由本地构建或 CI 在发布检查前根据 `pyproject.toml` 在线生成，不进入 Git。
