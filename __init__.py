@@ -9,16 +9,15 @@ from __future__ import annotations
 from typing import Any, Dict, List
 
 import httpx
-
 from plugin.sdk.plugin import (
+    Err,
     NekoPluginBase,
-    neko_plugin,
-    plugin_entry,
+    Ok,
+    SdkError,
     lifecycle,
     llm_tool,
-    Ok,
-    Err,
-    SdkError,
+    neko_plugin,
+    plugin_entry,
 )
 
 _SEARCH_PLUGINS_SCHEMA: Dict[str, Any] = {
