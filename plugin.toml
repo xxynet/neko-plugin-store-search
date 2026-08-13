@@ -4,7 +4,7 @@ name = "插件商店搜索"
 description = "从 N.E.K.O 插件商店搜索可用插件。支持按名称、标签、作者等关键词搜索，并返回插件的详细信息（评分、下载量、仓库地址等）。"
 short_description = "Search and discover plugins from the N.E.K.O plugin store."
 keywords = ["插件", "plugin", "商店", "store", "搜索", "search", "marketplace"]
-version = "0.1.2"
+version = "0.1.3"
 type = "plugin"
 entry = "plugin.plugins.store_search:PluginStoreSearchPlugin"
 
@@ -19,14 +19,5 @@ supported = ">=0.1.0,<0.3.0"
 default_locale = "zh-CN"
 locales_dir = "i18n"
 
-[plugin_runtime]
-enabled = true
-auto_start = true
-
 [plugin.store]
 enabled = false
-
-[store]
-api_base_url = "https://market.project-neko.cn/api/v1"
-page_size = 100
-timeout_seconds = 15

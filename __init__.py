@@ -128,13 +128,22 @@ class PluginStoreSearchPlugin(NekoPluginBase):
         self.logger = self.file_logger
         self._cfg: Dict[str, Any] = {}
 
-    @lifecycle(id="startup")
-    async def startup(self, **_):
+    async def _load_config(self) -> None:
         cfg = await self.config.dump(timeout=5.0)
         cfg = cfg if isinstance(cfg, dict) else {}
         self._cfg = cfg.get("store") if isinstance(cfg.get("store"), dict) else {}
+
+    @lifecycle(id="startup")
+    async def startup(self, **_):
+        await self._load_config()
         self.logger.info("PluginStoreSearch started")
         return Ok({"status": "ready"})
+
+    @lifecycle(id="config_change")
+    async def config_change(self, **_):
+        await self._load_config()
+        self.logger.info("PluginStoreSearch configuration reloaded")
+        return Ok({"status": "reloaded"})
 
     @lifecycle(id="shutdown")
     async def shutdown(self, **_):

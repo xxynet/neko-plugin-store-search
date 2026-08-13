@@ -12,7 +12,7 @@
 
 ## 配置项
 
-通过 WebUI 或 `plugin.toml` 配置以下字段：
+通过 WebUI 配置以下字段。默认值定义在 `config.example.toml`，首次创建配置档案时会作为初始值使用。
 
 | 字段 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
@@ -51,7 +51,8 @@
 ```text
 store_search/
 ├── __init__.py          # 插件主实现
-├── plugin.toml          # 插件清单与运行时配置
+├── plugin.toml          # 插件清单
+├── config.example.toml  # 运行时配置默认值
 ├── pyproject.toml       # Python 运行时依赖声明
 ├── vendor/              # CLI/CI 在线生成的插件私有依赖（不提交）
 ├── i18n/                # 国际化资源
